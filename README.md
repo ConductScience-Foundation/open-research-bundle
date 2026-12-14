@@ -23,7 +23,7 @@ Hosted web tools, free persistent DOIs (`10.55157/csd.*`), and 60-day institutio
 
 | Workflow | Command / Entry Point | What Happens Locally (Zero Data Uploaded) |
 | --- | --- | --- |
-| **1. GitHub Releases & CI** | `uses: ConductScience-Foundation/open-research-bundle@main` | Blocks open releases if potential PHI is found, maps columns to NIH CDE / OMOP / ARRIVE, writes `cs-bundle.v1.json`, `CITATION.cff`, `codemeta.json`, `croissant.json`, `CHECKSUMS.sha256`, and `crossref-5.3.1.xml`. |
+| **1. GitHub Releases & CI** | `uses: ConductScience-Foundation/open-research-bundle@v0.1.2` | Blocks open releases if potential PHI is found, maps columns to NIH CDE / OMOP / ARRIVE, writes `cs-bundle.v1.json`, `CITATION.cff`, `codemeta.json`, `croissant.json`, `CHECKSUMS.sha256`, and `crossref-5.3.1.xml`. |
 | **2. Research Labs (CLI)** | `csbundle check` / `csbundle pack` | Runs offline in Python 3.10+ with zero external packages at the end of any Python, R, Jupyter, or Snakemake pipeline. |
 | **3. Clinical Teams (REDCap)** | `csbundle redcap dictionary.csv` | Reads only the REDCap Data Dictionary CSV (zero patient rows), flags HIPAA identifiers, maps clinical CDEs, and emits a restricted metadata-only DOI bundle + Crossref 5.3.1 XML. |
 | **4. Coding Agents (MCP)** | `csbundle-mcp` (`python -m csbundle.mcp_server`) | Standard stdio JSON-RPC MCP server exposing local PHI/CDE checks, REDCap conversion, bundle packing, and NIH RePORTER RPPR Section C.5.c generation to Claude Code, Codex, Cursor, and Antigravity. |
@@ -31,6 +31,18 @@ Hosted web tools, free persistent DOIs (`10.55157/csd.*`), and 60-day institutio
 ---
 
 ## Install (Zero Runtime Dependencies)
+
+```bash
+pip install open-research-bundle
+```
+
+Or run once without installing using `uvx`:
+
+```bash
+uvx --from open-research-bundle csbundle check data/ --strict-phi
+```
+
+Or install directly from GitHub:
 
 ```bash
 pip install git+https://github.com/ConductScience-Foundation/open-research-bundle.git
@@ -63,7 +75,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ConductScience-Foundation/open-research-bundle@main
+      - uses: ConductScience-Foundation/open-research-bundle@v0.1.2
         with:
           path: data/
           title: "Longitudinal Behavioral Assay Dataset"

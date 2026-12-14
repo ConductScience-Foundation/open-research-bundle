@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "open-research-bundle"
-version = "0.1.1"
+version = "0.1.2"
 description = "Zero-dependency CLI, GitHub Action, REDCap metadata-only DOI converter, and MCP server for cs-bundle.v1 and 2026 NIH DMS compliance."
 readme = "README.md"
 license = {text = "MIT"}

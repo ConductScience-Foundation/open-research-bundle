@@ -1,5 +1,5 @@
 name: "Open Research Bundle & NIH DMS Check"
-description: "Screen CSVs for PHI, map NIH CDEs, and generate cs-bundle.v1, CITATION.cff, CodeMeta, Croissant, SHA-256 checksums, and Crossref 5.3.1 XML on every release."
+description: "Screen CSVs for HIPAA PHI, map NIH CDEs, and package cs-bundle.v1, CITATION.cff, CodeMeta, Croissant, and Crossref XML."
 author: "ConductScience Foundation"
 branding:
   icon: "shield"
