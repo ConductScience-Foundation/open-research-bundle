@@ -1,0 +1,5 @@
+subject_id,age_weeks,sex,strain,treatment_arm,mwm_escape_latency,ymaze_alternation,epm_open_arm_pct
+M001,12,F,C57BL/6J,vehicle,24.3,68.2,31.5
+M002,12,M,C57BL/6J,compound_a,16.8,74.0,42.1
+M003,12,F,C57BL/6J,compound_a,17.2,72.6,39.8
+M004,12,M,C57BL/6J,vehicle,25.1,66.4,29.7

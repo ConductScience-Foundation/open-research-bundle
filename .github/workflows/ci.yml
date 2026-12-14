@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package and pytest
+        run: python -m pip install -e ".[dev]"
+      - name: Run unit tests
+        run: pytest -q
+      - name: CLI smoke test (preclinical pack + REDCap metadata-only)
+        run: |
+          csbundle check examples/preclinical_maze.csv --strict-phi
+          csbundle pack examples/preclinical_maze.csv \
+            --title "Preclinical Maze CI Smoke Test" \
+            --creators "Jane Doe" \
+            --grant "R01MH123456" \
+            --out-dir /tmp/ci-pack
+          csbundle redcap examples/redcap_dictionary.csv \
+            --title "Clinical EHR Cohort Dictionary" \
+            --creators "Jane Doe" \
+            --out-dir /tmp/ci-redcap

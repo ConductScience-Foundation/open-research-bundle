@@ -1,0 +1,106 @@
+name: "Open Research Bundle & NIH DMS Check"
+description: "Screen CSVs for PHI, map NIH CDEs, and generate cs-bundle.v1, CITATION.cff, CodeMeta, Croissant, SHA-256 checksums, and Crossref 5.3.1 XML on every release."
+author: "ConductScience Foundation"
+branding:
+  icon: "shield"
+  color: "purple"
+
+inputs:
+  path:
+    description: "Dataset or repository directory to screen and bundle"
+    required: false
+    default: "."
+  title:
+    description: "Dataset or software title"
+    required: true
+  creators:
+    description: "Comma-separated creator names"
+    required: true
+  orcid:
+    description: "Optional lead creator ORCID iD"
+    required: false
+    default: ""
+  kind:
+    description: "Bundle resource kind: dataset, software, metadata_only, or negative_result"
+    required: false
+    default: "dataset"
+  access-mode:
+    description: "Access mode: open or metadata_only_external_access"
+    required: false
+    default: "open"
+  license:
+    description: "SPDX license identifier (e.g. CC-BY-4.0, CC0-1.0, MIT, Apache-2.0)"
+    required: false
+    default: "CC-BY-4.0"
+  grant:
+    description: "Optional NIH Core Project Number (e.g. R01MH123456)"
+    required: false
+    default: ""
+  strict-phi:
+    description: "Fail the workflow if potential PHI is detected in an open bundle"
+    required: false
+    default: "true"
+  out-dir:
+    description: "Output directory for generated bundle files"
+    required: false
+    default: "cs-bundle-out"
+
+outputs:
+  doi-candidate:
+    description: "Deterministic 10.55157/csd DOI candidate"
+    value: ${{ steps.bundle.outputs.doi_candidate }}
+  fingerprint:
+    description: "Canonical SHA-256 bundle fingerprint"
+    value: ${{ steps.bundle.outputs.fingerprint }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run csbundle check and pack
+      id: bundle
+      shell: bash
+      run: |
+        python3 -m pip install --quiet "${{ github.action_path }}"
+        STRICT_FLAG=""
+        if [ "${{ inputs.strict-phi }}" = "true" ] && [ "${{ inputs.access-mode }}" = "open" ]; then
+          STRICT_FLAG="--strict-phi"
+        fi
+        csbundle check "${{ inputs.path }}" \
+          --markdown-out "${{ inputs.out-dir }}/PHI_CDE_REPORT.md" \
+          --json-out "${{ inputs.out-dir }}/phi_cde_report.json" \
+          ${STRICT_FLAG}
+
+        ORCID_ARG=()
+        if [ -n "${{ inputs.orcid }}" ]; then
+          ORCID_ARG=(--orcid "${{ inputs.orcid }}")
+        fi
+        GRANT_ARG=()
+        if [ -n "${{ inputs.grant }}" ]; then
+          GRANT_ARG=(--grant "${{ inputs.grant }}")
+        fi
+
+        csbundle pack "${{ inputs.path }}" \
+          --title "${{ inputs.title }}" \
+          --creators "${{ inputs.creators }}" \
+          --kind "${{ inputs.kind }}" \
+          --access-mode "${{ inputs.access-mode }}" \
+          --license "${{ inputs.license }}" \
+          --repo-url "https://github.com/${{ github.repository }}" \
+          --commit-sha "${{ github.sha }}" \
+          --out-dir "${{ inputs.out-dir }}" \
+          "${ORCID_ARG[@]}" \
+          "${GRANT_ARG[@]}"
+
+        DOI=$(python3 -c "import json; print(json.load(open('${{ inputs.out-dir }}/cs-bundle.v1.json'))['identifiers']['versionDoi'])")
+        FP=$(python3 -c "import json; print(json.load(open('${{ inputs.out-dir }}/cs-bundle.v1.json'))['verification']['bundleFingerprint'])")
+        echo "doi_candidate=${DOI}" >> "$GITHUB_OUTPUT"
+        echo "fingerprint=${FP}" >> "$GITHUB_OUTPUT"
+
+        {
+          cat "${{ inputs.out-dir }}/PHI_CDE_REPORT.md"
+          echo ""
+          echo "### Open Research Bundle Receipt"
+          echo "- **DOI candidate:** \`${DOI}\`"
+          echo "- **Fingerprint:** \`${FP}\`"
+          echo "- **Artifacts:** \`${{ inputs.out-dir }}/cs-bundle.v1.json\`, \`CITATION.cff\`, \`codemeta.json\`, \`croissant.json\`, \`crossref-5.3.1.xml\`, \`CHECKSUMS.sha256\`"
+        } >> "$GITHUB_STEP_SUMMARY"

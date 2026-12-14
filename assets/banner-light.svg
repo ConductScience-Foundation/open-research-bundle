@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Open Research Bundle (cs-bundle.v1) — ConductScience Foundation">
+  <defs>
+    <linearGradient id="bg-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F7F7FB"/>
+      <stop offset="100%" stop-color="#ECEEFF"/>
+    </linearGradient>
+    <linearGradient id="top-rule-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#141345"/>
+      <stop offset="60%" stop-color="#5B3FD0"/>
+      <stop offset="100%" stop-color="#0F6B4A"/>
+    </linearGradient>
+    <pattern id="grid-l" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#141345" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="16" fill="url(#bg-l)" stroke="#DCDCE6" stroke-width="1.5"/>
+  <rect width="1200" height="320" rx="16" fill="url(#grid-l)"/>
+  <rect x="0" y="0" width="1200" height="5" rx="2" fill="url(#top-rule-l)"/>
+
+  <!-- Right-side structured bundle architecture diagram -->
+  <g transform="translate(808, 42)">
+    <rect x="0" y="0" width="332" height="236" rx="14" fill="#FFFFFF" stroke="#CFCFE0" stroke-width="1.2"/>
+    <rect x="0" y="0" width="332" height="34" rx="14" fill="#141345"/>
+    <rect x="0" y="20" width="332" height="14" fill="#141345"/>
+    <text x="16" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#FFFFFF">cs-bundle.v1.json  ·  SHA-256</text>
+
+    <line x1="16" y1="68" x2="316" y2="68" stroke="#E4E4EC" stroke-width="1"/>
+    <text x="16" y="56" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#57566E">PHI GATE</text>
+    <text x="316" y="56" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#0F6B4A">0 IDENTIFIERS</text>
+
+    <line x1="16" y1="104" x2="316" y2="104" stroke="#E4E4EC" stroke-width="1"/>
+    <text x="16" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#57566E">NIH CDEs</text>
+    <text x="316" y="92" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#141345">OMOP · LOINC · ARRIVE</text>
+
+    <line x1="16" y1="140" x2="316" y2="140" stroke="#E4E4EC" stroke-width="1"/>
+    <text x="16" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#57566E">IDENTIFIERS</text>
+    <text x="316" y="128" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#5B3FD0">10.55157/csd · SWHID</text>
+
+    <line x1="16" y1="176" x2="316" y2="176" stroke="#E4E4EC" stroke-width="1"/>
+    <text x="16" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#57566E">EXPORTS</text>
+    <text x="316" y="164" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#141345">Crossref 5.3.1 · CFF</text>
+
+    <rect x="16" y="192" width="90" height="26" rx="13" fill="#EDF5EC" stroke="#B8DFC6" stroke-width="1"/>
+    <text x="61" y="209" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#0F5C3E">0 DEPS</text>
+
+    <rect x="116" y="192" width="98" height="26" rx="13" fill="#EFEFFD" stroke="#C7C5F5" stroke-width="1"/>
+    <text x="165" y="209" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#5B3FD0">GH ACTION</text>
+
+    <rect x="224" y="192" width="92" height="26" rx="13" fill="#F1F2FA" stroke="#CFCFE0" stroke-width="1"/>
+    <text x="270" y="209" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#141345">MCP STDIO</text>
+  </g>
+
+  <!-- Left-side title block -->
+  <text x="60" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#5B3FD0">CONDUCTSCIENCE FOUNDATION  ·  CC0-1.0 SCHEMA + MIT CLI</text>
+  <text x="60" y="136" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="600" letter-spacing="-1.2" fill="#13122A">open-research-bundle</text>
+  <text x="60" y="178" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="400" fill="#3D3C52">Automate 2026 NIH DMS compliance, local PHI &amp; CDE screening,</text>
+  <text x="60" y="204" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="400" fill="#3D3C52">REDCap metadata-only DOIs, RPPR C.5.c reports, and Crossref 5.3.1 XML.</text>
+
+  <line x1="60" y1="242" x2="756" y2="242" stroke="#D5D5E4" stroke-width="1"/>
+  <text x="60" y="272" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="#57566E">CLI (csbundle)  ·  GitHub Action  ·  REDCap Importer  ·  MCP Server  ·  conductscience.org/dms</text>
+</svg>

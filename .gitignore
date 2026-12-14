@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+cs-bundle-out/
+.venv/
+venv/
+.DS_Store
