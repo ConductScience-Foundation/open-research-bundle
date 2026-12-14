@@ -183,6 +183,11 @@ def build_citation_cff(bundle: dict, version: str = "1.0.0") -> str:
     return "\n".join(lines) + "\n"
 
 
+def _orcid_url(raw: object) -> str:
+    clean = re.sub(r"^https?://orcid\.org/", "", str(raw).strip())
+    return f"https://orcid.org/{clean}"
+
+
 def build_codemeta_json(bundle: dict, version: str = "1.0.0") -> dict:
     ident = bundle.get("identifiers", {})
     lic = bundle.get("license", "")
@@ -200,11 +205,7 @@ def build_codemeta_json(bundle: dict, version: str = "1.0.0") -> dict:
             {
                 "@type": "Person",
                 "name": c["name"],
-                **(
-                    {"@id": f"https://orcid.org/{re.sub(r'^https?://orcid\.org/', '', str(c['orcid']))}"}
-                    if c.get("orcid")
-                    else {}
-                ),
+                **({"@id": _orcid_url(c["orcid"])} if c.get("orcid") else {}),
             }
             for c in bundle.get("creators", [])
         ],

@@ -6,5 +6,5 @@ PHI screening, NIH CDE mapping, REDCap metadata-only DOIs, RPPR Section C.5.c
 reporting, and Crossref 5.3.1 dataset XML packaging.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 SCHEMA_VERSION = "1.0.0"
