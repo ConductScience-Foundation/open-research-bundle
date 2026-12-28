@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from typing import Iterable
 
 from . import SCHEMA_VERSION
+from .conductid import derive_deterministic_entity_cid, parse_cid
 from .phi_cde import CsvAuditResult
 
 CS_DOI_PREFIX = "10.55157"
@@ -68,6 +69,11 @@ def build_bundle(
     git_repo_url: str | None = None,
     git_commit_sha: str | None = None,
     swhid: str | None = None,
+    igsn: str | None = None,
+    pid_inst: str | None = None,
+    ga4gh_sq: str | None = None,
+    bundle_cid: str | None = None,
+    entities: list[dict] | None = None,
     external_access_instructions: str | None = None,
     audits: Iterable[CsvAuditResult] = (),
     is_negative_or_null: bool = False,
@@ -109,21 +115,38 @@ def build_bundle(
     doi = f"{CS_DOI_PREFIX}/csd.{slug}.{ts.year}.{digest[:6]}"
     landing_url = f"https://conductscience.org/data/records/{slug}-{digest[:6]}"
 
-    return {
+    if bundle_cid is not None:
+        parsed_cid = parse_cid(bundle_cid)
+        if not parsed_cid.ok or parsed_cid.kind != "obj" or not parsed_cid.curie:
+            raise BundlePolicyError(f"Invalid bundle_cid (expected valid cid:obj: ConductID): {bundle_cid}")
+        resolved_bundle_cid = parsed_cid.curie
+    else:
+        resolved_bundle_cid = derive_deterministic_entity_cid("obj", "cs-bundle.v1", f"sha256:{digest}")
+
+    identifiers: dict[str, str | None] = {
+        "conceptDoi": doi,
+        "versionDoi": doi,
+        "doiAuthority": "crossref-10.55157",
+        "landingUrl": landing_url,
+        "gitRepoUrl": git_repo_url,
+        "gitCommitSha": git_commit_sha,
+        "swhid": swhid,
+    }
+    if igsn is not None:
+        identifiers["igsn"] = igsn
+    if pid_inst is not None:
+        identifiers["pidInst"] = pid_inst
+    if ga4gh_sq is not None:
+        identifiers["ga4ghSq"] = ga4gh_sq
+
+    manifest: dict = {
         "schemaVersion": SCHEMA_VERSION,
         "bundleId": f"{slug}-{digest[:6]}",
+        "bundleCid": resolved_bundle_cid,
         "resourceKind": resource_kind,
         "title": title,
         "isNegativeOrNullResult": is_negative_or_null or resource_kind == "negative_result",
-        "identifiers": {
-            "conceptDoi": doi,
-            "versionDoi": doi,
-            "doiAuthority": "crossref-10.55157",
-            "landingUrl": landing_url,
-            "gitRepoUrl": git_repo_url,
-            "gitCommitSha": git_commit_sha,
-            "swhid": swhid,
-        },
+        "identifiers": identifiers,
         "creators": creators,
         "funding": funding,
         "accessMode": access_mode,
@@ -147,6 +170,20 @@ def build_bundle(
         },
         "createdAt": ts.strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
+    if entities is not None:
+        validated_entities: list[dict] = []
+        for entry in entities:
+            parsed_e = parse_cid(str(entry.get("cid", "")))
+            if not parsed_e.ok or not parsed_e.curie:
+                raise BundlePolicyError(f"Invalid entity ConductID: {entry.get('cid')}")
+            validated_entities.append({
+                "cid": parsed_e.curie,
+                "kind": entry.get("kind") or parsed_e.kind,
+                **({"aliases": list(entry["aliases"])} if "aliases" in entry and entry["aliases"] is not None else {}),
+                **({"lineage": list(entry["lineage"])} if "lineage" in entry and entry["lineage"] is not None else {}),
+            })
+        manifest["entities"] = validated_entities
+    return manifest
 
 
 def build_citation_cff(bundle: dict, version: str = "1.0.0") -> str:

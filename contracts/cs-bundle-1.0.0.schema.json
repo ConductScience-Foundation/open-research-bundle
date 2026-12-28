@@ -24,6 +24,11 @@
       "type": "string",
       "minLength": 3
     },
+    "bundleCid": {
+      "type": ["string", "null"],
+      "pattern": "^cid:obj:[0-9a-hjkmnp-tv-z]{26}$",
+      "description": "Deterministic ConductID (conductscience.cid/1) identifying this bundle object."
+    },
     "resourceKind": {
       "type": "string",
       "enum": ["dataset", "software", "bundle", "metadata_only", "negative_result", "dms_plan"]
@@ -49,7 +54,34 @@
         "gitRepoUrl": { "type": ["string", "null"], "format": "uri" },
         "gitCommitSha": { "type": ["string", "null"], "pattern": "^[0-9a-f]{7,40}$" },
         "containerDigest": { "type": ["string", "null"] },
-        "relatedPaperDoi": { "type": ["string", "null"] }
+        "relatedPaperDoi": { "type": ["string", "null"] },
+        "igsn": { "type": ["string", "null"] },
+        "pidInst": { "type": ["string", "null"] },
+        "ga4ghSq": { "type": ["string", "null"], "pattern": "^sq\\.[A-Za-z0-9_-]{32}$" }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "description": "Optional ConductID entity registry entries bound to this bundle.",
+      "items": {
+        "type": "object",
+        "required": ["cid", "kind"],
+        "properties": {
+          "cid": { "type": "string", "pattern": "^cid:(sub|grp|mat|dev|loc|def|run|obj|p|blind|pub):[0-9a-hjkmnp-tv-z]{26}$" },
+          "kind": { "type": "string", "enum": ["sub", "grp", "mat", "dev", "loc", "def", "run", "obj", "p", "blind", "pub"] },
+          "aliases": { "type": "array", "items": { "type": "string" } },
+          "lineage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["relation", "targetCid"],
+              "properties": {
+                "relation": { "type": "string" },
+                "targetCid": { "type": "string" }
+              }
+            }
+          }
+        }
       }
     },
     "creators": {
